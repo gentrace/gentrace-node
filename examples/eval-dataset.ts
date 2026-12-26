@@ -8,6 +8,8 @@
  *    export GENTRACE_API_KEY="your-api-key"
  *    export GENTRACE_PIPELINE_ID="your-pipeline-id"  # required
  *    export GENTRACE_DATASET_ID="your-dataset-id"  # required
+ *    export OPENAI_API_KEY="your-openai-api-key"
+ *    export OPENAI_MODEL="your-chat-completions-model"  # used for every test case
  *    export GENTRACE_BASE_URL="https://gentrace.ai/api"  # optional
  *
  * 2. Run the example:
@@ -29,12 +31,17 @@ if (!pipelineId) {
   throw new Error('GENTRACE_PIPELINE_ID environment variable must be set');
 }
 
+const model = process.env['OPENAI_MODEL']?.trim();
+if (!model) {
+  throw new Error('OPENAI_MODEL must be set to a Chat Completions model available to your project');
+}
+
 init({
   apiKey,
   baseURL: process.env['GENTRACE_BASE_URL'] || 'https://gentrace.ai/api',
 });
 
-async function main() {
+async function main(model: string) {
   const datasetId = process.env['GENTRACE_DATASET_ID'];
 
   if (!pipelineId || !datasetId) {
@@ -62,7 +69,7 @@ async function main() {
           const { query } = testCase.inputs;
 
           const completion = await openai.chat.completions.create({
-            model: 'gpt-4.1-nano',
+            model,
             messages: [{ role: 'user', content: query }],
           });
 
@@ -79,4 +86,4 @@ async function main() {
   console.log('Experiment URL:', result.url);
 }
 
-main().catch(console.error);
+main(model).catch(console.error);
