@@ -19,7 +19,7 @@ This directory contains examples demonstrating key features of the Gentrace Node
 ### Evaluation
 
 - `evaluation.ts` - Basic evaluation example using evalOnce within experiments
-- `evaluation-dataset.ts` - Advanced evaluation against datasets fetched from Gentrace
+- `eval-dataset.ts` - Advanced evaluation against datasets fetched from Gentrace
 
 ### Advanced OpenTelemetry
 
@@ -51,6 +51,10 @@ cp .env.example .env
 ```
 
 Alternatively, you can set the environment variables in your terminal.
+
+For [eval-dataset.ts](eval-dataset.ts), set `GENTRACE_API_KEY`, `GENTRACE_PIPELINE_ID`,
+`GENTRACE_DATASET_ID`, `OPENAI_API_KEY` and `OPENAI_MODEL`. Choose a Chat Completions model
+available to your OpenAI project. Each dataset query uses that model and may incur charges.
 
 ### 2. Run an individual example:
 
